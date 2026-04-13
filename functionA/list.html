@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摘录 - Blue Eucalyptus Bird</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f9fc;
+            padding: 0;
+            color: #1f2937;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 2rem;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-btn, .nav-link {
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            color: #1f2937;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-btn:hover, .nav-link:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .nav-btn.active {
+            background: rgba(59, 130, 246, 0.7);
+            backdrop-filter: blur(12px);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3), 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .user-area {
+            white-space: nowrap;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .filter-nav {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .nav-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        .nav-group h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4b5563;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.5rem;
+        }
+        .nav-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .nav-item {
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.1s;
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+        .nav-item:hover {
+            background: #e5e7eb;
+        }
+        .nav-item.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            padding: 0.6rem 1.2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #6b7280;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab-btn.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .entry-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            transition: 0.2s;
+            border-left: 4px solid;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .entry-card[data-cat="歌词"] { border-left-color: #b91c1c; }
+        .entry-card[data-cat="游戏"] { border-left-color: #a16207; }
+        .entry-card[data-cat="其它"] { border-left-color: #166534; }
+        .entry-card[data-cat="语言"] { border-left-color: #8b5cf6; }
+        .entry-card[data-cat="全部"] { border-left-color: #6b7280; }
+        .entry-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .sentence-preview {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #111827;
+            padding-right: 2rem;
+        }
+        .meta-preview {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+        .details {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #e5e7eb;
+            display: none;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .details.show { display: block; }
+        .details p { margin: 0.25rem 0; }
+        .show-detail-btn, .report-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            color: #3b82f6;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .show-detail-btn:hover, .report-btn:hover {
+            background: #f3f4f6;
+        }
+        .favorite-star {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #9ca3af;
+            transition: 0.2s;
+            background: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .favorite-star:hover {
+            transform: scale(1.1);
+            color: #f59e0b;
+        }
+        .favorite-star.active {
+            color: #f59e0b;
+        }
+        .card-stage {
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .card-deck {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card-item {
+            position: absolute;
+            width: 220px;
+            height: 320px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+            transform-origin: bottom center;
+            perspective: 1000px;
+        }
+        .card-item:nth-child(1) { transform: rotate(-25deg) translateX(-180px) translateY(20px); z-index: 1; }
+        .card-item:nth-child(2) { transform: rotate(-12deg) translateX(-90px) translateY(5px); z-index: 2; }
+        .card-item:nth-child(3) { transform: rotate(0deg) translateX(0) translateY(0); z-index: 3; }
+        .card-item:nth-child(4) { transform: rotate(12deg) translateX(90px) translateY(5px); z-index: 2; }
+        .card-item:nth-child(5) { transform: rotate(25deg) translateX(180px) translateY(20px); z-index: 1; }
+        .card-flipper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 12px;
+        }
+        .card-item.flipped .card-flipper {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: rotateY(0deg);
+        }
+        .card-back {
+            background: #fef9e3;
+            color: #2d3748;
+            transform: rotateY(180deg);
+            border: 1px solid #e2e8f0;
+        }
+        .single-card {
+            position: relative;
+            width: 300px;
+            height: 420px;
+            margin: 0 auto;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .single-card .card-flipper {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 12px;
+        }
+        .single-card.flipped .card-flipper {
+            transform: rotateY(180deg);
+        }
+        .single-card .card-front, .single-card .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .single-card .card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: rotateY(0deg);
+        }
+        .single-card .card-back {
+            background: #fef9e3;
+            color: #2d3748;
+            transform: rotateY(180deg);
+            border: 1px solid #e2e8f0;
+        }
+        .card-controls {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .card-controls button {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            color: #9ca3af;
+        }
+        .form-container {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .form-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #1f2937;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+        }
+        .form-group .required::after {
+            content: " *";
+            color: #ef4444;
+        }
+        .hidden {
+            display: none;
+        }
+        .small-note {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        .submit-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .submit-btn:hover {
+            background: #2563eb;
+        }
+        .message {
+            margin-top: 16px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        /* 举报模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 550px;
+            width: 90%;
+            max-height: 85%;
+            overflow-y: auto;
+            padding: 1.5rem;
+            position: relative;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .modal-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .report-type-group {
+            margin-bottom: 1rem;
+        }
+        .report-type-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem 1rem;
+            margin-top: 0.5rem;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .radio-option input {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+        .radio-option label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .report-reason-group {
+            margin-bottom: 1rem;
+        }
+        .report-reason-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .report-reason-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: vertical;
+        }
+        .submit-report {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 640px) {
+            .nav-container { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+            .nav-links { justify-content: center; }
+            .user-area { text-align: center; }
+            .card-item { width: 160px; height: 240px; }
+            .card-item:nth-child(1) { transform: rotate(-25deg) translateX(-120px) translateY(20px); }
+            .card-item:nth-child(2) { transform: rotate(-12deg) translateX(-60px) translateY(5px); }
+            .card-item:nth-child(4) { transform: rotate(12deg) translateX(60px) translateY(5px); }
+            .card-item:nth-child(5) { transform: rotate(25deg) translateX(120px) translateY(20px); }
+            .single-card { width: 240px; height: 340px; }
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo">Blue Eucalyptus Bird</div>
+        <div class="nav-links">
+            <div class="nav-btn" data-nav-cat="全部">全部</div>
+            <div class="nav-btn" data-nav-cat="歌词">歌词</div>
+            <div class="nav-btn" data-nav-cat="游戏">游戏</div>
+            <div class="nav-btn" data-nav-cat="其它">其它</div>
+            <div class="nav-btn" data-nav-cat="语言">语言</div>
+            <div class="nav-btn" id="nav-upload">上传</div>
+        </div>
+        <div class="user-area">
+            <a href="userAccount.html" class="nav-link" id="personalBtn">个人中心</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div id="listCardView">
+        <div id="filterNav" class="filter-nav" style="display: none;"></div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="list">摘录列表</button>
+            <button class="tab-btn" data-tab="card">摘录卡牌</button>
+        </div>
+        <div id="listContainer" class="list-container">
+            <div class="entry-list" id="staticList"></div>
+        </div>
+        <div id="cardContainer" class="card-container" style="display: none;">
+            <div class="card-stage">
+                <div id="cardDeck" class="card-deck"></div>
+            </div>
+            <div class="card-controls">
+                <button id="shuffleBtn">洗牌</button>
+            </div>
+        </div>
+    </div>
+    <div id="uploadView" style="display: none;">
+        <div class="form-container">
+            <h2>添加新摘录</h2>
+            <form id="submitForm">
+                <div class="form-group">
+                    <label class="required">分区</label>
+                    <select id="categorySelect" name="category" required>
+                        <option value="" disabled selected>请选择分区</option>
+                        <option value="歌词">歌词</option>
+                        <option value="游戏">游戏</option>
+                        <option value="其它">其它</option>
+                    </select>
+                </div>
+                <div id="commonFields">
+                    <div id="gameFields" class="hidden">
+                        <div class="form-group">
+                            <label class="required">细分作品</label>
+                            <select id="workSelect" name="workSelect">
+                                <option value="" disabled selected>请选择作品</option>
+                                <option value="重返未来1999">重返未来1999</option>
+                                <option value="原神">原神</option>
+                                <option value="崩坏：星穹铁道">崩坏：星穹铁道</option>
+                                <option value="其他">其他（请写明）</option>
+                            </select>
+                            <input type="text" id="workOther" name="workOther" placeholder="请输入作品名称" style="margin-top: 8px;" class="hidden">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">来源类型</label>
+                            <select id="sourceTypeSelect" name="sourceTypeSelect">
+                                <option value="" disabled selected>请选择来源类型</option>
+                                <option value="活动章节">活动章节</option>
+                                <option value="主线章节">主线章节</option>
+                                <option value="活动PV">活动PV</option>
+                                <option value="角色PV">角色PV</option>
+                                <option value="其他">其他</option>
+                            </select>
+                            <input type="text" id="sourceDetail" name="sourceDetail" placeholder="请填写具体来源（章节名/PV名等）" style="margin-top: 8px;" class="hidden">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">语种</label>
+                        <select id="languageSelect" name="language" required>
+                            <option value="" disabled selected>请选择语种</option>
+                            <option value="中文">中文</option><option value="英文">英文</option><option value="日文">日文</option>
+                            <option value="韩文">韩文</option><option value="法文">法文</option><option value="德文">德文</option>
+                            <option value="俄文">俄文</option><option value="西班牙文">西班牙文</option><option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="required" id="quoteLabel">角色名 *</label>
+                        <input type="text" name="quote" required>
+                    </div>
+                    <div class="form-group" id="roleOriginalGroup">
+                        <label>角色原名（可选）</label>
+                        <input type="text" name="quote_original">
+                    </div>
+                    <div class="form-group">
+                        <label class="required" id="sentenceLabel">句子</label>
+                        <textarea name="sentence" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group" id="translateGroup">
+                        <label class="required" id="translateLabel">翻译（翻译为中文）</label>
+                        <textarea name="translate" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group" id="fromGroup">
+                        <label id="fromLabel">来源（选填）</label>
+                        <input type="text" id="fromInput" name="from" placeholder="例：书名/网站/出处">
+                    </div>
+                </div>
+                <div id="lyricsFields" class="hidden">
+                    <div class="form-group"><label class="required">语种</label><select id="languageLyricsSelect" name="language_lyrics" required><option value="" disabled selected>请选择语种</option><option value="中文">中文</option><option value="英文">英文</option><option value="日文">日文</option><option value="韩文">韩文</option><option value="法文">法文</option><option value="德文">德文</option><option value="俄文">俄文</option><option value="西班牙文">西班牙文</option><option value="其他">其他</option></select></div>
+                    <div class="form-group"><label class="required">歌名</label><input type="text" name="songName" placeholder="请输入歌名" required></div>
+                    <div class="form-group"><label class="required">歌词</label><textarea name="lyrics" rows="3" required></textarea></div>
+                    <div class="form-group" id="lyricsTranslateGroup"><label class="required">翻译（翻译为中文）</label><textarea name="lyrics_translate" rows="2" required></textarea></div>
+                    <div class="form-group"><label class="required">歌手</label><input type="text" name="singer" required></div>
+                    <div class="form-group"><label>来源平台</label><select id="platformSelect" name="platform"><option value="" disabled selected>请选择平台</option><option value="网易云音乐">网易云音乐</option><option value="哔哩哔哩">哔哩哔哩</option><option value="QQ音乐">QQ音乐</option><option value="酷狗音乐">酷狗音乐</option><option value="汽水音乐">汽水音乐</option><option value="其它">其它</option></select></div>
+                    <div class="form-group"><label>可播放路径（链接）</label><input type="text" name="link" placeholder="https://..."><div class="small-note">填写歌曲链接，可选</div></div>
+                </div>
+                <button type="submit" class="submit-btn">提交审核</button>
+            </form>
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 举报模态框 -->
+<div id="reportModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>举报内容</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="report-type-group">
+            <label class="required">举报类型（单选）</label>
+            <div class="radio-group" id="reportTypeGroup">
+                <!-- 动态生成 radio 选项，避免重复代码 -->
+            </div>
+        </div>
+        <div class="report-reason-group">
+            <label>具体理由（选填）</label>
+            <textarea id="reportReason" rows="3" placeholder="请详细描述举报理由..."></textarea>
+        </div>
+        <button class="submit-report" id="submitReport">提交举报</button>
+    </div>
+</div>
+
+<script>
+    // 全局变量
+    let allEntries = [];
+    let currentCategory = '全部';
+    let currentWork = null;
+    let currentCharacter = null;
+    let currentTab = 'list';
+    let filteredEntries = [];
+    let currentDeckEntries = [];
+    let isExtracted = false;
+    let activeCardEntry = null;
+    let currentView = 'listCard';
+    let favorites = new Set();
+    let currentReportEntryId = null;
+
+    const listCardView = document.getElementById('listCardView');
+    const uploadView = document.getElementById('uploadView');
+    const filterNavDiv = document.getElementById('filterNav');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const listContainer = document.getElementById('listContainer');
+    const cardContainer = document.getElementById('cardContainer');
+    const staticListDiv = document.getElementById('staticList');
+    const cardDeckDiv = document.getElementById('cardDeck');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const navBtns = document.querySelectorAll('.nav-btn[data-nav-cat]');
+    const navUpload = document.getElementById('nav-upload');
+    const reportModal = document.getElementById('reportModal');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const submitReportBtn = document.getElementById('submitReport');
+    const reportTypeGroup = document.getElementById('reportTypeGroup');
+
+    // 举报类型列表
+    const reportTypes = [
+        "色情低俗", "暴力血腥", "不实信息", "侵权盗版",
+        "恶意引战", "政治敏感", "人身攻击", "骚扰谩骂",
+        "泄露隐私", "威胁恐吓", "违法信息", "诈骗信息",
+        "垃圾广告", "其他问题"
+    ];
+
+    // 动态生成 radio 选项
+    function renderReportTypeRadios() {
+        let html = '';
+        reportTypes.forEach(type => {
+            html += `
+                <div class="radio-option">
+                    <input type="radio" name="reportType" value="${escapeHtml(type)}" id="report_${escapeHtml(type)}">
+                    <label for="report_${escapeHtml(type)}">${escapeHtml(type)}</label>
+                </div>
+            `;
+        });
+        reportTypeGroup.innerHTML = html;
+    }
+    renderReportTypeRadios();
+
+    // 用户标识
+    function getUserId() {
+        let id = localStorage.getItem('userId');
+        if (!id) {
+            id = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
+            localStorage.setItem('userId', id);
+        }
+        return id;
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // 举报模态框控制
+    function openReportModal(entryId) {
+        currentReportEntryId = entryId;
+        // 清空之前的选择
+        const radios = document.querySelectorAll('input[name="reportType"]');
+        radios.forEach(radio => radio.checked = false);
+        document.getElementById('reportReason').value = '';
+        reportModal.style.display = 'flex';
+    }
+    function closeReportModal() {
+        reportModal.style.display = 'none';
+        currentReportEntryId = null;
+    }
+    closeModalBtn.addEventListener('click', closeReportModal);
+    window.addEventListener('click', (e) => {
+        if (e.target === reportModal) closeReportModal();
+    });
+
+    // 提交举报
+    async function submitReport() {
+        const selectedRadio = document.querySelector('input[name="reportType"]:checked');
+        if (!selectedRadio) {
+            alert('请选择举报类型');
+            return;
+        }
+        const reportType = selectedRadio.value;
+        const reportReason = document.getElementById('reportReason').value.trim();
+        if (!currentReportEntryId) return;
+        try {
+            const res = await fetch('/api/report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    entryId: currentReportEntryId,
+                    userId: getUserId(),
+                    type: reportType,
+                    reason: reportReason || '无具体理由'
+                })
+            });
+            const result = await res.json();
+            if (result.success) {
+                alert('举报已提交，感谢反馈！');
+                closeReportModal();
+            } else {
+                alert('举报失败：' + (result.error || '未知错误'));
+            }
+        } catch (err) {
+            alert('网络错误，举报失败');
+        }
+    }
+    submitReportBtn.addEventListener('click', submitReport);
+
+    // 收藏管理 (localStorage)
+    function loadFavorites() {
+        const stored = localStorage.getItem('favorites');
+        if (stored) favorites = new Set(JSON.parse(stored));
+    }
+    function saveFavorites() {
+        localStorage.setItem('favorites', JSON.stringify([...favorites]));
+    }
+    function isFavorite(id) { return favorites.has(id); }
+    function addFavorite(id) { favorites.add(id); saveFavorites(); renderList(); }
+    function removeFavorite(id) { favorites.delete(id); saveFavorites(); renderList(); }
+    function toggleFavorite(id) { if (isFavorite(id)) removeFavorite(id); else addFavorite(id); }
+
+    // 列表筛选逻辑
+    function getFilteredEntries() {
+        if (currentCategory === '语言') {
+            let entries = allEntries;
+            if (currentWork && currentWork !== '') entries = entries.filter(e => e.language === currentWork);
+            return entries;
+        }
+        let entries = allEntries;
+        if (currentCategory !== '全部') entries = entries.filter(e => (e.category || '未分类') === currentCategory);
+        if (currentWork && currentWork !== '未归类作品') entries = entries.filter(e => (e.work || '未归类作品') === currentWork);
+        if (currentCharacter && currentCharacter !== '全部') entries = entries.filter(e => e.quote === currentCharacter);
+        return entries;
+    }
+
+    function getWorksList() {
+        if (currentCategory === '语言') {
+            const langs = [...new Set(allEntries.map(e => e.language).filter(l => l && l.trim()))];
+            return langs.sort();
+        }
+        let entries = allEntries;
+        if (currentCategory !== '全部') entries = entries.filter(e => (e.category || '未分类') === currentCategory);
+        const works = [...new Set(entries.map(e => e.work || '未归类作品').filter(w => w))];
+        return works.sort();
+    }
+
+    function getCharactersList() {
+        if (currentCategory === '语言') return [];
+        let entries = allEntries;
+        if (currentCategory !== '全部') entries = entries.filter(e => (e.category || '未分类') === currentCategory);
+        if (currentWork && currentWork !== '未归类作品') entries = entries.filter(e => (e.work || '未归类作品') === currentWork);
+        const characters = [...new Set(entries.map(e => e.quote || '未知').filter(c => c))];
+        return characters.sort();
+    }
+
+    function renderNav() {
+        const works = getWorksList();
+        const characters = getCharactersList();
+        if (works.length === 0 && characters.length === 0) {
+            filterNavDiv.style.display = 'none';
+            return;
+        }
+        filterNavDiv.style.display = 'flex';
+        if (currentCategory === '语言') {
+            let langsHtml = `<div class="nav-group"><h3>语种</h3><div class="nav-items">`;
+            langsHtml += `<div class="nav-item ${!currentWork ? 'active' : ''}" data-type="language" data-value="">全部语种</div>`;
+            works.forEach(lang => {
+                langsHtml += `<div class="nav-item ${currentWork === lang ? 'active' : ''}" data-type="language" data-value="${escapeHtml(lang)}">${escapeHtml(lang)}</div>`;
+            });
+            langsHtml += `</div></div>`;
+            filterNavDiv.innerHTML = langsHtml;
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const type = item.getAttribute('data-type');
+                    const value = item.getAttribute('data-value');
+                    if (type === 'language') {
+                        currentWork = value === '' ? null : value;
+                        currentCharacter = null;
+                        updateFilter();
+                        renderNav();
+                    }
+                });
+            });
+            return;
+        }
+        let worksHtml = `<div class="nav-group"><h3>作品</h3><div class="nav-items">`;
+        worksHtml += `<div class="nav-item ${!currentWork ? 'active' : ''}" data-type="work" data-value="">全部作品</div>`;
+        works.forEach(work => {
+            worksHtml += `<div class="nav-item ${currentWork === work ? 'active' : ''}" data-type="work" data-value="${escapeHtml(work)}">${escapeHtml(work)}</div>`;
+        });
+        worksHtml += `</div></div>`;
+        let charLabel = currentCategory === '歌词' ? '歌手' : (currentCategory === '游戏' ? '角色' : '作者');
+        let charHtml = `<div class="nav-group"><h3>${charLabel}</h3><div class="nav-items">`;
+        charHtml += `<div class="nav-item ${!currentCharacter ? 'active' : ''}" data-type="character" data-value="">全部</div>`;
+        characters.forEach(char => {
+            charHtml += `<div class="nav-item ${currentCharacter === char ? 'active' : ''}" data-type="character" data-value="${escapeHtml(char)}">${escapeHtml(char)}</div>`;
+        });
+        charHtml += `</div></div>`;
+        filterNavDiv.innerHTML = worksHtml + charHtml;
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                const type = item.getAttribute('data-type');
+                const value = item.getAttribute('data-value');
+                if (type === 'work') {
+                    currentWork = value === '' ? null : value;
+                    currentCharacter = null;
+                } else if (type === 'character') {
+                    currentCharacter = value === '' ? null : value;
+                }
+                updateFilter();
+                renderNav();
+            });
+        });
+    }
+
+    function renderList() {
+        if (!filteredEntries.length) {
+            staticListDiv.innerHTML = '<div class="empty-message">没有找到摘录，请尝试其他筛选条件或等待审核通过。</div>';
+            return;
+        }
+        staticListDiv.innerHTML = filteredEntries.map(entry => {
+            let metaHtml = '';
+            if (currentCategory === '语言') {
+                metaHtml = `<div class="meta-preview">🗣️ 语种：${escapeHtml(entry.language || '未知')} | 分区：${entry.category || '未分类'} | ${entry.work ? `${escapeHtml(entry.work)}` : ''}</div>`;
+            } else if (entry.category === '歌词') {
+                metaHtml = `<div class="meta-preview">歌手：${escapeHtml(entry.quote)}${entry.work ? ` · 歌名：${escapeHtml(entry.work)}` : ''}</div>`;
+            } else if (entry.category === '游戏') {
+                metaHtml = `<div class="meta-preview">角色：${escapeHtml(entry.quote)}${entry.work ? ` · 作品：${escapeHtml(entry.work)}` : ''}</div>`;
+            } else if (entry.category === '其它') {
+                metaHtml = `<div class="meta-preview">作者：${escapeHtml(entry.quote)}${entry.work ? ` · 作品：${escapeHtml(entry.work)}` : ''}</div>`;
+            } else if (entry.category === '语言') {
+                metaHtml = `<div class="meta-preview">语种：${escapeHtml(entry.language || '未知')}${entry.work ? ` · 作品：${escapeHtml(entry.work)}` : ''}</div>`;
+            }
+            const isFav = isFavorite(entry._id);
+            return `
+                <div class="entry-card" data-id="${entry._id}" data-cat="${entry.category || '未分类'}">
+                    <div class="sentence-preview">${escapeHtml(entry.sentence)}</div>
+                    ${metaHtml}
+                    <div class="details" id="details-${entry._id}">
+                        <p><strong>翻译：</strong> ${escapeHtml(entry.translate)}</p>
+                        <p><strong>来源：</strong> ${escapeHtml(entry.from)}</p>
+                        ${entry.language ? `<p><strong>语种：</strong> ${escapeHtml(entry.language)}</p>` : ''}
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button class="show-detail-btn" data-id="${entry._id}">显示详情</button>
+                        <button class="report-btn" data-id="${entry._id}">举报</button>
+                    </div>
+                    <button class="favorite-star ${isFav ? 'active' : ''}" data-id="${entry._id}">${isFav ? '★' : '☆'}</button>
+                </div>
+            `;
+        }).join('');
+        // 绑定显示详情按钮
+        document.querySelectorAll('.show-detail-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                const detailsDiv = document.getElementById(`details-${id}`);
+                if (detailsDiv) {
+                    detailsDiv.classList.toggle('show');
+                    btn.textContent = detailsDiv.classList.contains('show') ? '隐藏详情' : '显示详情';
+                }
+            });
+        });
+        // 绑定举报按钮
+        document.querySelectorAll('.report-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                openReportModal(id);
+            });
+        });
+        // 绑定收藏按钮
+        document.querySelectorAll('.favorite-star').forEach(star => {
+            star.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = star.getAttribute('data-id');
+                toggleFavorite(id);
+            });
+        });
+    }
+
+    function updateFilter() {
+        filteredEntries = getFilteredEntries();
+        if (currentTab === 'list') renderList();
+        renderNav();
+    }
+
+    function setCategory(cat) {
+        currentCategory = cat;
+        currentWork = null;
+        currentCharacter = null;
+        navBtns.forEach(btn => {
+            if (btn.getAttribute('data-nav-cat') === cat) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        updateFilter();
+        if (currentTab === 'card') renderCard();
+    }
+
+    // 卡牌模块（保持不变）
+    function getRandomEntries(n) {
+        if (!allEntries.length) return [];
+        const shuffled = [...allEntries];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, n);
+    }
+
+    function renderFan() {
+        if (!currentDeckEntries.length) {
+            cardDeckDiv.innerHTML = '<div class="empty-message">暂无摘录，请等待审核通过。</div>';
+            return;
+        }
+        cardDeckDiv.innerHTML = currentDeckEntries.map((entry, idx) => `
+            <div class="card-item" data-index="${idx}">
+                <div class="card-flipper">
+                    <div class="card-front"></div>
+                    <div class="card-back"></div>
+                </div>
+            </div>
+        `).join('');
+        const cards = document.querySelectorAll('.card-item');
+        cards.forEach((card, i) => {
+            const originalTransform = getComputedStyle(card).transform;
+            card.addEventListener('mouseenter', () => {
+                if (isExtracted) return;
+                card.style.transform = originalTransform + ' translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                if (isExtracted) return;
+                card.style.transform = originalTransform;
+            });
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(card.getAttribute('data-index'));
+                if (!isNaN(idx)) {
+                    activeCardEntry = currentDeckEntries[idx];
+                    isExtracted = true;
+                    renderExtractedCard();
+                }
+            });
+        });
+    }
+
+    function renderExtractedCard() {
+        if (!activeCardEntry) return;
+        const entry = activeCardEntry;
+        const roleLabel = entry.category === '歌词' ? '歌手' : (entry.category === '游戏' ? '角色' : (entry.category === '其它' ? '作者' : '语种'));
+        let displayTranslate = entry.translate;
+        if (displayTranslate === '（原文为中文）') displayTranslate = '';
+        const html = `
+            <div class="single-card" id="extractedCard">
+                <div class="card-flipper">
+                    <div class="card-front"></div>
+                    <div class="card-back">
+                        <div style="margin-bottom:0.5rem;"><strong>${escapeHtml(entry.sentence)}</strong></div>
+                        ${displayTranslate ? `<div style="margin-bottom:0.5rem;">${escapeHtml(displayTranslate)}</div>` : ''}
+                        <div style="margin-bottom:0.3rem;">作品：${escapeHtml(entry.work || '未归类')}</div>
+                        <div>${roleLabel}：${escapeHtml(entry.quote)}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        cardDeckDiv.innerHTML = html;
+        const card = document.getElementById('extractedCard');
+        card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            card.classList.toggle('flipped');
+        });
+    }
+
+    function resetDeck() {
+        currentDeckEntries = getRandomEntries(5);
+        isExtracted = false;
+        activeCardEntry = null;
+        renderFan();
+    }
+
+    function shuffle() { resetDeck(); }
+
+    function handleDocumentClick(e) {
+        if (currentView !== 'listCard') return;
+        if (!cardContainer.contains(e.target) && isExtracted) {
+            isExtracted = false;
+            activeCardEntry = null;
+            renderFan();
+        }
+    }
+
+    function switchTab(tab) {
+        currentTab = tab;
+        if (tab === 'list') {
+            listContainer.style.display = 'block';
+            cardContainer.style.display = 'none';
+            renderList();
+        } else {
+            listContainer.style.display = 'none';
+            cardContainer.style.display = 'block';
+            renderCard();
+        }
+        tabBtns.forEach(btn => {
+            if (btn.getAttribute('data-tab') === tab) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    function renderCard() {
+        if (!currentDeckEntries.length && allEntries.length) {
+            resetDeck();
+        } else if (currentDeckEntries.length) {
+            if (isExtracted && activeCardEntry) renderExtractedCard();
+            else renderFan();
+        } else {
+            cardDeckDiv.innerHTML = '<div class="empty-message">暂无摘录，请等待审核通过。</div>';
+        }
+    }
+
+    // 上传表单逻辑（保持不变）
+    function initUploadForm() {
+        const categorySelect = document.getElementById('categorySelect');
+        const commonFields = document.getElementById('commonFields');
+        const lyricsFields = document.getElementById('lyricsFields');
+        const gameFields = document.getElementById('gameFields');
+        const workSelect = document.getElementById('workSelect');
+        const workOther = document.getElementById('workOther');
+        const sourceTypeSelect = document.getElementById('sourceTypeSelect');
+        const sourceDetail = document.getElementById('sourceDetail');
+        const languageSelect = document.getElementById('languageSelect');
+        const languageLyricsSelect = document.getElementById('languageLyricsSelect');
+        const translateGroup = document.getElementById('translateGroup');
+        const lyricsTranslateGroup = document.getElementById('lyricsTranslateGroup');
+        const fromGroup = document.getElementById('fromGroup');
+        const fromInput = document.getElementById('fromInput');
+        const quoteLabel = document.getElementById('quoteLabel');
+        const roleOriginalGroup = document.getElementById('roleOriginalGroup');
+
+        function toggleTranslateField(langSelect, translateGroupElem) {
+            if (langSelect.value === '中文') {
+                translateGroupElem.classList.add('hidden');
+                translateGroupElem.querySelector('textarea').removeAttribute('required');
+            } else {
+                translateGroupElem.classList.remove('hidden');
+                translateGroupElem.querySelector('textarea').setAttribute('required', 'required');
+            }
+        }
+        function toggleWorkOther() {
+            if (workSelect.value === '其他') {
+                workOther.classList.remove('hidden');
+                workOther.setAttribute('required', 'required');
+            } else {
+                workOther.classList.add('hidden');
+                workOther.removeAttribute('required');
+            }
+        }
+        function toggleSourceDetail() {
+            if (sourceTypeSelect.value && sourceTypeSelect.value !== '') {
+                sourceDetail.classList.remove('hidden');
+                if (sourceTypeSelect.value === '其他') {
+                    sourceDetail.placeholder = '请写明具体来源';
+                } else {
+                    sourceDetail.placeholder = `请填写具体${sourceTypeSelect.value === '活动章节' ? '章节名' : (sourceTypeSelect.value === '主线章节' ? '章节名' : 'PV名称')}`;
+                }
+                sourceDetail.setAttribute('required', 'required');
+            } else {
+                sourceDetail.classList.add('hidden');
+                sourceDetail.removeAttribute('required');
+            }
+        }
+        function toggleFields() {
+            const selected = categorySelect.value;
+            if (selected === '歌词') {
+                commonFields.classList.add('hidden');
+                lyricsFields.classList.remove('hidden');
+                toggleTranslateField(languageLyricsSelect, lyricsTranslateGroup);
+                document.querySelectorAll('#lyricsFields [required]').forEach(field => field.setAttribute('required', 'required'));
+                document.querySelectorAll('#commonFields [required]').forEach(field => field.removeAttribute('required'));
+                gameFields.classList.add('hidden');
+                roleOriginalGroup.classList.add('hidden');
+                fromGroup.classList.add('hidden');
+                fromInput.removeAttribute('required');
+            } else {
+                commonFields.classList.remove('hidden');
+                lyricsFields.classList.add('hidden');
+                document.querySelectorAll('#commonFields [required]').forEach(field => field.setAttribute('required', 'required'));
+                document.querySelectorAll('#lyricsFields [required]').forEach(field => field.removeAttribute('required'));
+                if (selected === '游戏') {
+                    gameFields.classList.remove('hidden');
+                    quoteLabel.innerHTML = '角色名';
+                    quoteLabel.classList.add('required');
+                    document.querySelector('#commonFields input[name="quote"]').setAttribute('required', 'required');
+                    fromGroup.classList.add('hidden');
+                    fromInput.removeAttribute('required');
+                    toggleTranslateField(languageSelect, translateGroup);
+                    roleOriginalGroup.classList.remove('hidden');
+                } else if (selected === '其它') {
+                    gameFields.classList.add('hidden');
+                    quoteLabel.innerHTML = '作者（知道则填写，留空则为“未知”）';
+                    quoteLabel.classList.remove('required');
+                    document.querySelector('#commonFields input[name="quote"]').removeAttribute('required');
+                    fromGroup.classList.remove('hidden');
+                    fromInput.removeAttribute('required');
+                    toggleTranslateField(languageSelect, translateGroup);
+                    roleOriginalGroup.classList.add('hidden');
+                } else {
+                    gameFields.classList.add('hidden');
+                    fromGroup.classList.remove('hidden');
+                    fromInput.setAttribute('required', 'required');
+                    roleOriginalGroup.classList.add('hidden');
+                }
+            }
+        }
+
+        categorySelect.addEventListener('change', toggleFields);
+        workSelect.addEventListener('change', toggleWorkOther);
+        sourceTypeSelect.addEventListener('change', toggleSourceDetail);
+        languageSelect.addEventListener('change', () => toggleTranslateField(languageSelect, translateGroup));
+        languageLyricsSelect.addEventListener('change', () => toggleTranslateField(languageLyricsSelect, lyricsTranslateGroup));
+
+        toggleFields();
+        toggleWorkOther();
+        toggleSourceDetail();
+        toggleTranslateField(languageSelect, translateGroup);
+        toggleTranslateField(languageLyricsSelect, lyricsTranslateGroup);
+
+        document.getElementById('submitForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const category = formData.get('category');
+            let data = { category };
+
+            if (category === '歌词') {
+                data.sentence = formData.get('lyrics');
+                const lang = formData.get('language_lyrics');
+                if (lang === '中文') {
+                    data.translate = '（原文为中文）';
+                } else {
+                    data.translate = formData.get('lyrics_translate') || '';
+                }
+                data.quote = formData.get('singer');
+                data.quote_original = '';
+                data.work = formData.get('songName') || '';
+                const platform = formData.get('platform');
+                const link = formData.get('link');
+                if (platform && link) {
+                    data.from = `${platform} ${link}`;
+                } else if (platform) {
+                    data.from = platform;
+                } else if (link) {
+                    data.from = link;
+                } else {
+                    data.from = '无来源';
+                }
+                data.language = lang;
+            } else {
+                data.sentence = formData.get('sentence');
+                data.translate = formData.get('translate');
+                data.quote = formData.get('quote');
+                if (category === '游戏') {
+                    data.quote_original = formData.get('quote_original') || '';
+                } else {
+                    data.quote_original = '';
+                }
+                data.language = formData.get('language');
+                data.work = '';
+                if (category === '其它') {
+                    if (!data.quote.trim()) data.quote = '未知';
+                    data.from = formData.get('from') || '';
+                } else if (category === '游戏') {
+                    let workVal = formData.get('workSelect');
+                    if (workVal === '其他') workVal = formData.get('workOther');
+                    data.work = workVal || '';
+                    const sourceType = formData.get('sourceTypeSelect');
+                    const sourceDetailVal = formData.get('sourceDetail');
+                    if (sourceType && sourceDetailVal) {
+                        data.from = `${sourceType}：${sourceDetailVal}`;
+                    } else if (sourceType) {
+                        data.from = sourceType;
+                    } else {
+                        data.from = '';
+                    }
+                } else if (category === '语言') {
+                    data.work = formData.get('work') || '';
+                    data.from = formData.get('from') || '';
+                }
+            }
+
+            // 修复：对于非歌词分区且语种为中文且翻译为空时，自动填充占位符
+            if (data.category !== '歌词' && data.language === '中文' && (!data.translate || data.translate.trim() === '')) {
+                data.translate = '（原文为中文）';
+            }
+
+            data.userId = getUserId();
+
+            try {
+                const res = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                const msgDiv = document.getElementById('message');
+                if (result.success) {
+                    msgDiv.innerHTML = '<p style="color:green;">提交成功，等待审核</p>';
+                    const submissionId = result.id;
+                    const newSubmission = {
+                        _id: submissionId,
+                        sentence: data.sentence,
+                        translate: data.translate,
+                        category: data.category,
+                        from: data.from,
+                        language: data.language,
+                        work: data.work || '',
+                        status: 'pending',
+                        submittedAt: new Date().toISOString().slice(0, 10)
+                    };
+                    let existing = localStorage.getItem('userSubmissions');
+                    let submissions = existing ? JSON.parse(existing) : [];
+                    submissions.unshift(newSubmission);
+                    localStorage.setItem('userSubmissions', JSON.stringify(submissions));
+                    e.target.reset();
+                    categorySelect.value = '';
+                    toggleFields();
+                    workSelect.value = '';
+                    workOther.classList.add('hidden');
+                    sourceTypeSelect.value = '';
+                    sourceDetail.classList.add('hidden');
+                    fromGroup.classList.remove('hidden');
+                } else {
+                    msgDiv.innerHTML = `<p style="color:red;">提交失败：${result.error}</p>`;
+                }
+            } catch (err) {
+                document.getElementById('message').innerHTML = '<p style="color:red;">网络错误</p>';
+            }
+        });
+    }
+
+    function showListView() {
+        currentView = 'listCard';
+        listCardView.style.display = 'block';
+        uploadView.style.display = 'none';
+        updateFilter();
+        if (currentTab === 'card') renderCard();
+        navUpload.classList.remove('active');
+        navBtns.forEach(btn => {
+            if (btn.getAttribute('data-nav-cat') === currentCategory) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    function showUploadView() {
+        currentView = 'upload';
+        listCardView.style.display = 'none';
+        uploadView.style.display = 'block';
+        navUpload.classList.add('active');
+        navBtns.forEach(btn => btn.classList.remove('active'));
+    }
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const cat = btn.getAttribute('data-nav-cat');
+            if (currentView !== 'listCard') showListView();
+            setCategory(cat);
+        });
+    });
+    navUpload.addEventListener('click', showUploadView);
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (currentView !== 'listCard') showListView();
+            switchTab(btn.getAttribute('data-tab'));
+        });
+    });
+    if (shuffleBtn) shuffleBtn.addEventListener('click', shuffle);
+    document.addEventListener('click', handleDocumentClick);
+
+    async function loadData() {
+        try {
+            const res = await fetch('/api/approved');
+            if (!res.ok) throw new Error('网络错误');
+            allEntries = await res.json();
+            loadFavorites();
+            if (allEntries.length) {
+                setCategory('全部');
+                resetDeck();
+            } else {
+                setCategory('全部');
+                cardDeckDiv.innerHTML = '<div class="empty-message">暂无摘录，请等待审核通过。</div>';
+            }
+        } catch (err) {
+            console.error(err);
+            staticListDiv.innerHTML = '<div class="empty-message">加载失败，请检查网络或后端服务。</div>';
+            if (cardDeckDiv) cardDeckDiv.innerHTML = '<div class="empty-message">加载失败，请检查网络或后端服务。</div>';
+        }
+    }
+
+    initUploadForm();
+    loadData();
+    switchTab('list');
+    showListView();
+</script>
+</body>
+</html>

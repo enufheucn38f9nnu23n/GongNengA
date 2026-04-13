@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - Blue Eucalyptus Bird</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f7f9fc;
+            padding: 0;
+            color: #1f2937;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 2rem;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-link {
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            color: #1f2937;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .form-container {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .form-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        .personal-tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+        .personal-tab-btn {
+            padding: 0.6rem 1.2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #6b7280;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .personal-tab-btn.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        .sub-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .sub-tab-btn {
+            padding: 0.4rem 1rem;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            color: #6b7280;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .sub-tab-btn.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        .partition-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+        .partition-btn {
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f3f4f6;
+            color: #1f2937;
+            border: none;
+        }
+        .partition-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .entry-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            transition: 0.2s;
+            border-left: 4px solid;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .entry-card[data-cat="歌词"] { border-left-color: #b91c1c; }
+        .entry-card[data-cat="游戏"] { border-left-color: #a16207; }
+        .entry-card[data-cat="其它"] { border-left-color: #166534; }
+        .entry-card[data-cat="语言"] { border-left-color: #8b5cf6; }
+        .sentence-preview {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #111827;
+            padding-right: 2rem;
+        }
+        .meta-preview {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+        .favorite-star {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #f59e0b;
+            background: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .favorite-star:hover {
+            transform: scale(1.1);
+        }
+        .folders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .folders-header h3 {
+            font-size: 1rem;
+            color: #4b5563;
+        }
+        .add-folder-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #3b82f6;
+            padding: 0.2rem 0.5rem;
+            border-radius: 1rem;
+            transition: 0.2s;
+        }
+        .add-folder-btn:hover {
+            background: #e5e7eb;
+        }
+        .folder-item {
+            background: #f9fafb;
+            border-radius: 0.5rem;
+            padding: 0.6rem 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+        }
+        .folder-name {
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .folder-name i {
+            color: #6b7280;
+            width: 20px;
+        }
+        .folder-name:hover {
+            color: #3b82f6;
+        }
+        .folder-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+            padding: 0.2rem;
+            border-radius: 0.25rem;
+        }
+        .folder-actions button:hover {
+            color: #ef4444;
+            background: #fef2f2;
+        }
+        .folder-actions .rename-btn:hover {
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+        .folder-content {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            color: #9ca3af;
+        }
+        .submission-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+        .status-pending { background: #fef3c7; color: #b45309; }
+        .status-approved { background: #d1fae5; color: #065f46; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        .submission-meta {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        .submission-details {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed #e5e7eb;
+            display: none;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .submission-details.show { display: block; }
+        .submission-actions {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .expand-btn, .edit-btn, .delete-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .expand-btn { color: #3b82f6; }
+        .edit-btn { color: #10b981; }
+        .delete-btn { color: #ef4444; }
+        .expand-btn:hover, .edit-btn:hover, .delete-btn:hover {
+            background: #f3f4f6;
+        }
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .batch-delete-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .batch-delete-btn:hover {
+            background: #dc2626;
+        }
+        .message-item {
+            background: #f9fafb;
+            border-radius: 0.5rem;
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid;
+            position: relative;
+        }
+        .message-item.unread {
+            border-left-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .message-item.read {
+            border-left-color: #9ca3af;
+            background: #f9fafb;
+        }
+        .message-checkbox {
+            position: absolute;
+            left: 0.8rem;
+            top: 0.8rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .message-content-wrapper {
+            margin-left: 28px;
+        }
+        .message-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .message-content {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .message-time {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+        .message-read-btn {
+            background: none;
+            border: none;
+            font-size: 0.7rem;
+            color: #3b82f6;
+            cursor: pointer;
+            margin-top: 0.3rem;
+        }
+        .folder-item-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #3b82f6;
+        }
+        .folder-item-btn:hover {
+            background: #f3f4f6;
+        }
+        .entry-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 640px) {
+            .nav-container { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+            .nav-links { justify-content: center; }
+            .partition-tabs { justify-content: center; }
+            .messages-header { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo">Blue Eucalyptus Bird</div>
+        <div class="nav-links">
+            <a href="list.html" class="nav-link">返回主页</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-container">
+        <h2>个人中心</h2>
+        <div class="personal-tabs">
+            <button class="personal-tab-btn active" data-personal-tab="favorites">我的收藏</button>
+            <button class="personal-tab-btn" data-personal-tab="uploads">我的上传记录</button>
+            <button class="personal-tab-btn" data-personal-tab="messages">消息通知</button>
+        </div>
+
+        <!-- 收藏区域 -->
+        <div id="personalFavoritesTab">
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" data-sub-tab="folders">收藏夹</button>
+                <button class="sub-tab-btn" data-sub-tab="partition">默认分区</button>
+            </div>
+            <div id="foldersView">
+                <div class="folders-header">
+                    <h3><i class="fas fa-folder-open"></i> 我的收藏夹</h3>
+                    <button class="add-folder-btn" id="addFolderBtn" title="新建收藏夹"><i class="fas fa-plus-circle"></i></button>
+                </div>
+                <div id="foldersList"></div>
+                <div id="folderContent" class="folder-content"></div>
+            </div>
+            <div id="partitionView" style="display: none;">
+                <div class="partition-tabs" id="partitionTabs">
+                    <button class="partition-btn" data-partition="全部">全部</button>
+                    <button class="partition-btn" data-partition="歌词">歌词</button>
+                    <button class="partition-btn" data-partition="游戏">游戏</button>
+                    <button class="partition-btn" data-partition="其它">其它</button>
+                    <button class="partition-btn" data-partition="语言">语言</button>
+                </div>
+                <div id="partitionContent"></div>
+            </div>
+        </div>
+
+        <!-- 上传记录区域 -->
+        <div id="personalUploadsTab" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3>我的上传记录</h3>
+                <button id="syncStatusBtn" style="padding: 0.3rem 1rem; background: #3b82f6; color: white; border: none; border-radius: 1rem; cursor: pointer;">
+                    <i class="fas fa-sync-alt"></i> 刷新审核状态
+                </button>
+            </div>
+            <div id="personalUploadsList"></div>
+            <div id="personalNoUploads" class="empty-message" style="display: none;">暂无上传记录</div>
+        </div>
+
+        <!-- 消息通知区域 -->
+        <div id="personalMessagesTab" style="display: none;">
+            <div class="messages-header">
+                <h3>系统通知</h3>
+                <button id="batchDeleteMessagesBtn" class="batch-delete-btn">批量删除</button>
+            </div>
+            <div id="messagesList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 编辑模态框 -->
+<div id="editModal" class="modal" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+    <div class="modal-content" style="background:white; border-radius:1rem; max-width:500px; width:90%; max-height:80%; overflow-y:auto; padding:1.5rem;">
+        <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid #e5e7eb;">
+            <h3>编辑摘录</h3>
+            <button class="close-modal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form id="editForm">
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>分区</label>
+                <select id="editCategory" required>
+                    <option value="歌词">歌词</option>
+                    <option value="游戏">游戏</option>
+                    <option value="其它">其它</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>句子 / 歌词</label>
+                <textarea id="editSentence" rows="2" required></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>翻译</label>
+                <textarea id="editTranslate" rows="2"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>来源</label>
+                <input type="text" id="editFrom">
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>语种</label>
+                <select id="editLanguage">
+                    <option value="中文">中文</option>
+                    <option value="英文">英文</option>
+                    <option value="日文">日文</option>
+                    <option value="韩文">韩文</option>
+                    <option value="法文">法文</option>
+                    <option value="德文">德文</option>
+                    <option value="俄文">俄文</option>
+                    <option value="西班牙文">西班牙文</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>作品 / 歌名 (可选)</label>
+                <input type="text" id="editWork">
+            </div>
+            <button type="submit" class="submit-edit" style="background:#3b82f6; color:white; border:none; padding:0.5rem 1rem; border-radius:1rem; cursor:pointer; width:100%;">保存修改</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ---------- 全局变量 ----------
+    let allEntries = [];
+    let favorites = new Set();
+    let folders = [];
+    let currentFolderId = null;
+    let currentPartition = '全部';
+    let userSubmissions = [];
+    let userId = null;
+    let currentPersonalTab = 'favorites';
+    let currentSubTab = 'folders';
+
+    // ---------- 用户ID管理 ----------
+    function getUserId() {
+        let id = localStorage.getItem('userId');
+        if (!id) {
+            id = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
+            localStorage.setItem('userId', id);
+        }
+        return id;
+    }
+
+    // ---------- 数据持久化 ----------
+    function loadFavorites() {
+        const stored = localStorage.getItem('favorites');
+        if (stored) favorites = new Set(JSON.parse(stored));
+    }
+    function saveFavorites() {
+        localStorage.setItem('favorites', JSON.stringify([...favorites]));
+    }
+    function loadFolders() {
+        const stored = localStorage.getItem('folders');
+        if (stored) {
+            folders = JSON.parse(stored);
+        } else {
+            folders = [{ id: 'default', name: '默认收藏夹', itemIds: [] }];
+            saveFolders();
+        }
+    }
+    function saveFolders() {
+        localStorage.setItem('folders', JSON.stringify(folders));
+    }
+    function syncDefaultFolder() {
+        const defaultFolder = folders.find(f => f.id === 'default');
+        if (defaultFolder) {
+            defaultFolder.itemIds = [...favorites];
+            saveFolders();
+        }
+    }
+    function addFavorite(id) {
+        favorites.add(id);
+        saveFavorites();
+        syncDefaultFolder();
+        renderAllFavoritesViews();
+    }
+    function removeFavorite(id) {
+        favorites.delete(id);
+        saveFavorites();
+        // 从所有文件夹中移除该条目
+        folders.forEach(folder => {
+            folder.itemIds = folder.itemIds.filter(itemId => itemId !== id);
+        });
+        saveFolders();
+        renderAllFavoritesViews();
+    }
+
+    // ---------- 上传记录操作 ----------
+    function loadUserSubmissions() {
+        const stored = localStorage.getItem('userSubmissions');
+        if (stored) {
+            userSubmissions = JSON.parse(stored);
+        } else {
+            userSubmissions = [];
+        }
+        renderPersonalUploads();
+    }
+    function saveUserSubmissions() {
+        localStorage.setItem('userSubmissions', JSON.stringify(userSubmissions));
+    }
+
+    async function syncApprovedStatus() {
+        try {
+            const res = await fetch('/api/approved');
+            if (!res.ok) throw new Error('获取已通过列表失败');
+            const approvedEntries = await res.json();
+            const approvedIds = new Set(approvedEntries.map(entry => entry._id));
+            let updated = false;
+            userSubmissions.forEach(sub => {
+                const isApproved = approvedIds.has(sub._id);
+                if (isApproved && sub.status !== 'approved') {
+                    sub.status = 'approved';
+                    updated = true;
+                } else if (!isApproved && sub.status === 'approved') {
+                    sub.status = 'rejected';
+                    updated = true;
+                }
+            });
+            if (updated) {
+                saveUserSubmissions();
+                renderPersonalUploads();
+                alert('已同步审核状态');
+            } else {
+                alert('没有发现状态变化');
+            }
+        } catch (err) {
+            console.error('同步审核状态失败', err);
+            alert('同步失败，请检查网络');
+        }
+    }
+
+    async function updateSubmission(id, updatedData) {
+        const submitBtn = document.querySelector('#editForm .submit-edit');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = '提交中...';
+        submitBtn.disabled = true;
+
+        try {
+            const res = await fetch(`/api/update-entry/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId, ...updatedData })
+            });
+            if (!res.ok) {
+                const error = await res.json();
+                throw new Error(error.error || '更新失败');
+            }
+            const index = userSubmissions.findIndex(s => s._id === id);
+            if (index !== -1) {
+                userSubmissions[index] = {
+                    ...userSubmissions[index],
+                    ...updatedData,
+                    status: 'pending',
+                    submittedAt: new Date().toISOString().slice(0, 10)
+                };
+                saveUserSubmissions();
+                renderPersonalUploads();
+                alert('修改已提交，等待审核');
+            }
+            return true;
+        } catch (err) {
+            alert('更新失败：' + err.message);
+            return false;
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+
+    async function deleteSubmission(id) {
+        const submission = userSubmissions.find(s => s._id === id);
+        if (!submission) return;
+        if (submission.status === 'approved') {
+            alert('已通过审核的内容无法撤销');
+            return;
+        }
+        if (!confirm('确定要删除这条上传记录吗？')) return;
+
+        const deleteBtns = document.querySelectorAll(`.delete-btn[data-id="${id}"]`);
+        deleteBtns.forEach(btn => { btn.disabled = true; btn.textContent = '删除中...'; });
+
+        try {
+            const res = await fetch(`/api/delete-entry/${id}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId })
+            });
+            if (!res.ok) {
+                const errorData = await res.json();
+                if (res.status === 404 || (errorData.error && errorData.error.includes('不存在'))) {
+                    userSubmissions = userSubmissions.filter(s => s._id !== id);
+                    saveUserSubmissions();
+                    renderPersonalUploads();
+                    alert('该记录在服务器端已不存在，已从本地清除。');
+                } else {
+                    throw new Error(errorData.error || '删除失败');
+                }
+            } else {
+                userSubmissions = userSubmissions.filter(s => s._id !== id);
+                saveUserSubmissions();
+                renderPersonalUploads();
+                alert('删除成功');
+            }
+        } catch (err) {
+            alert('删除失败：' + err.message);
+        } finally {
+            deleteBtns.forEach(btn => { btn.disabled = false; btn.textContent = '清除'; });
+        }
+    }
+
+    function renderPersonalUploads() {
+        const container = document.getElementById('personalUploadsList');
+        const noUploadsDiv = document.getElementById('personalNoUploads');
+        if (!userSubmissions.length) {
+            container.style.display = 'none';
+            noUploadsDiv.style.display = 'block';
+            return;
+        }
+        container.style.display = 'block';
+        noUploadsDiv.style.display = 'none';
+        container.innerHTML = userSubmissions.map(sub => {
+            let statusText = '', statusClass = '';
+            if (sub.status === 'pending') { statusText = '待审核'; statusClass = 'status-pending'; }
+            else if (sub.status === 'approved') { statusText = '已通过'; statusClass = 'status-approved'; }
+            else if (sub.status === 'rejected') { statusText = '未通过'; statusClass = 'status-rejected'; }
+            else { statusText = '未知'; statusClass = ''; }
+            const rejectMessage = sub.status === 'rejected' ? '<span style="color:red; font-size:0.8rem;">（内容可能涉及违规，已下架）</span>' : '';
+            return `
+                <div class="submission-item" data-id="${sub._id}">
+                    <div><strong>${escapeHtml(sub.sentence)}</strong> <span class="status-badge ${statusClass}">${statusText}</span> ${rejectMessage}</div>
+                    <div class="submission-meta">分区：${sub.category} | 来源：${escapeHtml(sub.from)} | 提交时间：${sub.submittedAt || '未知'}</div>
+                    <div class="submission-actions">
+                        <button class="expand-btn" data-id="${sub._id}">展开详情</button>
+                        <button class="edit-btn" data-id="${sub._id}">编辑</button>
+                        ${sub.status !== 'approved' ? `<button class="delete-btn" data-id="${sub._id}"><i class="fas fa-times"></i> 清除</button>` : '<button class="delete-btn" disabled style="opacity:0.5; cursor:not-allowed;" title="已通过审核不可撤销"><i class="fas fa-times"></i> 清除</button>'}
+                    </div>
+                    <div class="submission-details" id="details-${sub._id}">
+                        <p><strong>翻译：</strong> ${escapeHtml(sub.translate || '无')}</p>
+                        <p><strong>语种：</strong> ${escapeHtml(sub.language || '未知')}</p>
+                        ${sub.work ? `<p><strong>作品/歌名：</strong> ${escapeHtml(sub.work)}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+        document.querySelectorAll('.expand-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const detailsDiv = document.getElementById(`details-${id}`);
+                if (detailsDiv) {
+                    detailsDiv.classList.toggle('show');
+                    btn.textContent = detailsDiv.classList.contains('show') ? '收起详情' : '展开详情';
+                }
+            });
+        });
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const submission = userSubmissions.find(s => s._id === id);
+                if (submission) openEditModal(submission);
+            });
+        });
+        document.querySelectorAll('.delete-btn:not([disabled])').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                deleteSubmission(id);
+            });
+        });
+    }
+
+    // 编辑模态框逻辑
+    let editingId = null;
+    function openEditModal(submission) {
+        editingId = submission._id;
+        document.getElementById('editCategory').value = submission.category || '';
+        document.getElementById('editSentence').value = submission.sentence || '';
+        document.getElementById('editTranslate').value = submission.translate || '';
+        document.getElementById('editFrom').value = submission.from || '';
+        document.getElementById('editLanguage').value = submission.language || '中文';
+        document.getElementById('editWork').value = submission.work || '';
+        document.getElementById('editModal').style.display = 'flex';
+    }
+    function closeEditModal() {
+        document.getElementById('editModal').style.display = 'none';
+        editingId = null;
+    }
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!editingId) return;
+        const updated = {
+            category: document.getElementById('editCategory').value,
+            sentence: document.getElementById('editSentence').value,
+            translate: document.getElementById('editTranslate').value,
+            from: document.getElementById('editFrom').value,
+            language: document.getElementById('editLanguage').value,
+            work: document.getElementById('editWork').value
+        };
+        await updateSubmission(editingId, updated);
+        closeEditModal();
+    });
+    document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', closeEditModal);
+    });
+    window.addEventListener('click', (e) => {
+        if (e.target === document.getElementById('editModal')) closeEditModal();
+    });
+
+    // ---------- 消息通知（批量删除） ----------
+    async function loadMessages() {
+        try {
+            const res = await fetch(`/api/messages/${userId}`);
+            if (!res.ok) throw new Error('获取消息失败');
+            const messages = await res.json();
+            renderMessages(messages);
+        } catch (err) {
+            console.error('加载消息失败', err);
+            document.getElementById('messagesList').innerHTML = '<div class="empty-message">加载消息失败</div>';
+        }
+    }
+
+    function renderMessages(messages) {
+        const container = document.getElementById('messagesList');
+        if (!messages.length) {
+            container.innerHTML = '<div class="empty-message">暂无通知</div>';
+            return;
+        }
+        container.innerHTML = messages.map(msg => `
+            <div class="message-item ${msg.read ? 'read' : 'unread'}" data-id="${msg._id}">
+                <input type="checkbox" class="message-checkbox" data-id="${msg._id}">
+                <div class="message-content-wrapper">
+                    <div class="message-title">${escapeHtml(msg.title)}</div>
+                    <div class="message-content">${escapeHtml(msg.content)}</div>
+                    <div class="message-time">${new Date(msg.createdAt).toLocaleString()}</div>
+                    ${!msg.read ? `<button class="message-read-btn" data-id="${msg._id}">标记已读</button>` : ''}
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.message-read-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const msgId = btn.getAttribute('data-id');
+                try {
+                    const res = await fetch(`/api/messages/${msgId}/read`, { method: 'PUT' });
+                    if (res.ok) {
+                        loadMessages();
+                    } else {
+                        alert('标记失败');
+                    }
+                } catch (err) {
+                    alert('网络错误');
+                }
+            });
+        });
+    }
+
+    async function batchDeleteMessages() {
+        const checkboxes = document.querySelectorAll('.message-checkbox:checked');
+        if (checkboxes.length === 0) {
+            alert('请至少选择一条消息');
+            return;
+        }
+        if (!confirm(`确定要删除选中的 ${checkboxes.length} 条消息吗？`)) return;
+        const ids = Array.from(checkboxes).map(cb => cb.getAttribute('data-id'));
+        let successCount = 0;
+        for (const id of ids) {
+            try {
+                const res = await fetch(`/api/messages/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: getUserId() })
+                });
+                if (res.ok) successCount++;
+            } catch (err) {
+                console.error(`删除消息 ${id} 失败`, err);
+            }
+        }
+        if (successCount === ids.length) {
+            alert('删除成功');
+            loadMessages();
+        } else {
+            alert(`成功删除 ${successCount} 条，失败 ${ids.length - successCount} 条`);
+            loadMessages();
+        }
+    }
+
+    // ---------- 收藏夹操作（移除此夹改为星星，保留更换收藏夹） ----------
+    function createFolder(name) {
+        const newId = 'folder_' + Date.now();
+        folders.push({ id: newId, name: name, itemIds: [] });
+        saveFolders();
+        renderFoldersList();
+        currentFolderId = newId;
+        showFolderContent(newId);
+    }
+    function renameFolder(folderId, newName) {
+        const folder = folders.find(f => f.id === folderId);
+        if (folder) {
+            folder.name = newName;
+            saveFolders();
+            renderFoldersList();
+            if (currentFolderId === folderId) showFolderContent(folderId);
+        }
+    }
+    function deleteFolder(folderId) {
+        const folder = folders.find(f => f.id === folderId);
+        if (!folder) return;
+        if (folder.id === 'default') {
+            alert('默认收藏夹不能删除');
+            return;
+        }
+        if (folder.itemIds.length > 0) {
+            if (!confirm(`收藏夹“${folder.name}”不为空（包含 ${folder.itemIds.length} 条内容），确定要删除吗？`)) return;
+        } else {
+            if (!confirm(`确定要删除收藏夹“${folder.name}”吗？`)) return;
+        }
+        folders = folders.filter(f => f.id !== folderId);
+        saveFolders();
+        if (currentFolderId === folderId) {
+            currentFolderId = null;
+            document.getElementById('folderContent').innerHTML = '';
+        }
+        renderFoldersList();
+    }
+    function removeFromFolder(folderId, itemId) {
+        const folder = folders.find(f => f.id === folderId);
+        if (folder) {
+            folder.itemIds = folder.itemIds.filter(id => id !== itemId);
+            saveFolders();
+            if (currentFolderId === folderId) showFolderContent(folderId);
+            renderFoldersList();
+        }
+    }
+    function moveToFolder(itemId, targetFolderId) {
+        if (currentFolderId === targetFolderId) {
+            alert('已在当前收藏夹中');
+            return;
+        }
+        const sourceFolder = folders.find(f => f.id === currentFolderId);
+        const targetFolder = folders.find(f => f.id === targetFolderId);
+        if (!sourceFolder || !targetFolder) return;
+        sourceFolder.itemIds = sourceFolder.itemIds.filter(id => id !== itemId);
+        if (!targetFolder.itemIds.includes(itemId)) {
+            targetFolder.itemIds.push(itemId);
+        }
+        saveFolders();
+        showFolderContent(currentFolderId);
+        renderFoldersList();
+        alert(`已移动到“${targetFolder.name}”`);
+    }
+    function renderFoldersList() {
+        const container = document.getElementById('foldersList');
+        if (!folders.length) {
+            container.innerHTML = '<div class="empty-message">暂无收藏夹，点击加号创建</div>';
+            return;
+        }
+        let html = '';
+        folders.forEach(folder => {
+            const isActive = currentFolderId === folder.id;
+            html += `
+                <div class="folder-item ${isActive ? 'active-folder' : ''}" data-folder-id="${folder.id}">
+                    <div class="folder-name" data-folder-id="${folder.id}">
+                        <i class="fas fa-folder"></i>
+                        <span>${escapeHtml(folder.name)}</span>
+                    </div>
+                    <div class="folder-actions">
+                        <button class="rename-btn" data-id="${folder.id}" title="重命名"><i class="fas fa-edit"></i></button>
+                        ${folder.id !== 'default' ? `<button class="delete-btn" data-id="${folder.id}" title="删除"><i class="fas fa-trash-alt"></i></button>` : ''}
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll('.folder-name').forEach(el => {
+            el.addEventListener('click', () => {
+                const folderId = el.getAttribute('data-folder-id');
+                currentFolderId = folderId;
+                showFolderContent(folderId);
+                renderFoldersList();
+            });
+        });
+        document.querySelectorAll('.rename-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const folderId = btn.getAttribute('data-id');
+                const folder = folders.find(f => f.id === folderId);
+                if (!folder) return;
+                const newName = prompt('请输入新的收藏夹名称', folder.name);
+                if (newName && newName.trim()) renameFolder(folderId, newName.trim());
+            });
+        });
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const folderId = btn.getAttribute('data-id');
+                deleteFolder(folderId);
+            });
+        });
+    }
+    function showFolderContent(folderId) {
+        const folder = folders.find(f => f.id === folderId);
+        if (!folder) return;
+        const entries = allEntries.filter(e => folder.itemIds.includes(e._id));
+        const container = document.getElementById('folderContent');
+        if (entries.length === 0) {
+            container.innerHTML = '<div class="empty-message">此收藏夹为空，可以点击主页的星星将摘录加入收藏夹</div>';
+            return;
+        }
+        let html = `<h4 style="margin-bottom: 0.5rem;"><i class="fas fa-folder"></i> ${escapeHtml(folder.name)}</h4><div class="entry-list">`;
+        entries.forEach(entry => {
+            html += `
+                <div class="entry-card" data-cat="${entry.category || '未分类'}">
+                    <div class="sentence-preview">${escapeHtml(entry.sentence)}</div>
+                    <div class="meta-preview">来源：${escapeHtml(entry.from)}</div>
+                    <button class="favorite-star" data-id="${entry._id}">★</button>
+                    <div class="entry-actions">
+                        <button class="folder-item-btn move-to-folder" data-id="${entry._id}">更换收藏夹</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+        // 绑定星星按钮：取消收藏
+        document.querySelectorAll('.favorite-star').forEach(star => {
+            star.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = star.getAttribute('data-id');
+                removeFavorite(id);  // 从全局收藏和所有文件夹中移除，并刷新视图
+            });
+        });
+        // 绑定更换收藏夹按钮
+        document.querySelectorAll('.move-to-folder').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const entryId = btn.getAttribute('data-id');
+                const otherFolders = folders.filter(f => f.id !== folderId);
+                if (otherFolders.length === 0) {
+                    alert('没有其他收藏夹，请先创建');
+                    return;
+                }
+                const folderNames = otherFolders.map((f, idx) => `${idx + 1}. ${f.name}`);
+                const choice = prompt(`请选择要移动到的收藏夹（输入编号）：\n${folderNames.join('\n')}`);
+                if (choice === null) return;
+                const idx = parseInt(choice) - 1;
+                if (isNaN(idx) || idx < 0 || idx >= otherFolders.length) {
+                    alert('无效的选择');
+                    return;
+                }
+                const targetFolderId = otherFolders[idx].id;
+                moveToFolder(entryId, targetFolderId);
+            });
+        });
+    }
+    function renderPartitionFavorites() {
+        const favoriteEntries = allEntries.filter(entry => favorites.has(entry._id));
+        let filtered = favoriteEntries;
+        if (currentPartition !== '全部') {
+            filtered = favoriteEntries.filter(e => (e.category || '未分类') === currentPartition);
+        }
+        const container = document.getElementById('partitionContent');
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="empty-message">该分区暂无收藏</div>';
+            return;
+        }
+        let html = `<div class="entry-list">`;
+        filtered.forEach(entry => {
+            html += `
+                <div class="entry-card" data-cat="${entry.category || '未分类'}">
+                    <div class="sentence-preview">${escapeHtml(entry.sentence)}</div>
+                    <div class="meta-preview">来源：${escapeHtml(entry.from)}</div>
+                    <button class="favorite-star" data-id="${entry._id}">★</button>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+        document.querySelectorAll('#partitionContent .favorite-star').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                removeFavorite(id);
+            });
+        });
+    }
+    function renderAllFavoritesViews() {
+        if (currentSubTab === 'folders') {
+            renderFoldersList();
+            if (currentFolderId) showFolderContent(currentFolderId);
+            else if (folders.length > 0) {
+                currentFolderId = folders[0].id;
+                showFolderContent(currentFolderId);
+                renderFoldersList();
+            }
+        } else {
+            renderPartitionFavorites();
+        }
+    }
+
+    // ---------- 视图切换 ----------
+    function switchPersonalTab(tab) {
+        currentPersonalTab = tab;
+        const favTab = document.getElementById('personalFavoritesTab');
+        const uploadTab = document.getElementById('personalUploadsTab');
+        const msgTab = document.getElementById('personalMessagesTab');
+        const btns = document.querySelectorAll('.personal-tab-btn');
+        btns.forEach(btn => {
+            if (btn.getAttribute('data-personal-tab') === tab) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        if (tab === 'favorites') {
+            favTab.style.display = 'block';
+            uploadTab.style.display = 'none';
+            msgTab.style.display = 'none';
+            renderAllFavoritesViews();
+        } else if (tab === 'uploads') {
+            favTab.style.display = 'none';
+            uploadTab.style.display = 'block';
+            msgTab.style.display = 'none';
+            loadUserSubmissions();
+        } else {
+            favTab.style.display = 'none';
+            uploadTab.style.display = 'none';
+            msgTab.style.display = 'block';
+            loadMessages();
+        }
+    }
+    function switchSubTab(tab) {
+        currentSubTab = tab;
+        const foldersView = document.getElementById('foldersView');
+        const partitionView = document.getElementById('partitionView');
+        const btns = document.querySelectorAll('.sub-tab-btn');
+        btns.forEach(btn => {
+            if (btn.getAttribute('data-sub-tab') === tab) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        if (tab === 'folders') {
+            foldersView.style.display = 'block';
+            partitionView.style.display = 'none';
+            renderFoldersList();
+            if (currentFolderId) showFolderContent(currentFolderId);
+            else if (folders.length > 0) {
+                currentFolderId = folders[0].id;
+                showFolderContent(currentFolderId);
+                renderFoldersList();
+            }
+        } else {
+            foldersView.style.display = 'none';
+            partitionView.style.display = 'block';
+            renderPartitionFavorites();
+        }
+    }
+    function initPartitionTabs() {
+        const btns = document.querySelectorAll('.partition-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const partition = btn.getAttribute('data-partition');
+                currentPartition = partition;
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderPartitionFavorites();
+            });
+        });
+        document.querySelector('.partition-btn[data-partition="全部"]').classList.add('active');
+    }
+    function promptCreateFolder() {
+        const name = prompt('请输入收藏夹名称');
+        if (name && name.trim()) createFolder(name.trim());
+    }
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    async function loadData() {
+        try {
+            const res = await fetch('/api/approved');
+            if (!res.ok) throw new Error('网络错误');
+            allEntries = await res.json();
+            loadFavorites();
+            loadFolders();
+            syncDefaultFolder();
+            renderAllFavoritesViews();
+            initPartitionTabs();
+        } catch (err) {
+            console.error(err);
+            document.getElementById('partitionContent').innerHTML = '<div class="empty-message">加载失败，请检查网络</div>';
+        }
+    }
+
+    // 初始化
+    userId = getUserId();
+    document.querySelectorAll('.personal-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchPersonalTab(btn.getAttribute('data-personal-tab')));
+    });
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchSubTab(btn.getAttribute('data-sub-tab')));
+    });
+    document.getElementById('addFolderBtn').addEventListener('click', promptCreateFolder);
+    const syncBtn = document.getElementById('syncStatusBtn');
+    if (syncBtn) syncBtn.addEventListener('click', syncApprovedStatus);
+    const batchDeleteBtn = document.getElementById('batchDeleteMessagesBtn');
+    if (batchDeleteBtn) batchDeleteBtn.addEventListener('click', batchDeleteMessages);
+
+    loadData();
+    switchPersonalTab('favorites');
+    switchSubTab('folders');
+</script>
+</body>
+</html>
